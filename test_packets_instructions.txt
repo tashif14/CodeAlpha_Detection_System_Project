@@ -1,0 +1,7 @@
+Test traffic:
+- Use hping3, ping, curl, or ssh from a test host to trigger the rules:
+  * ping <sensor-ip>                          -> triggers ICMP Ping Detected
+  * for i in {1..6}; do ssh wrong@<sensor-ip>; done  -> triggers SSH brute force rule
+  * curl http://<sensor-ip>/malware            -> triggers Malicious URL Access
+- To replay a crafted pcap: install tcpreplay and run:
+  tcpreplay --intf1=eth0 test.pcap

@@ -1,0 +1,12 @@
+[Unit]
+Description=Snort Alert Watcher Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/nids/scripts/alert_watcher.py /var/log/snort/alert
+Restart=on-failure
+User=root
+
+[Install]
+WantedBy=multi-user.target
